@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "177df1def2224ea7ddc7c8d87ee846682ec82b83951593039db3c768529bb0d5",
       "source": {
-        "revision": "ee9fb174e09005be76a4359658bd96399dcf7e0e",
+        "revision": "a9d2b09cf0e4e63e5c7fe758fcda5bb7bd9e99c8",
         "path": "README.md",
-        "sha256": "8a36fb70178b16aed486df0a5ce1fe31d98a70257c5ce1056cd9a186563c6f78",
+        "sha256": "04091003ce4510d11859fe665ca8a92deaebf72936868001669ac122e47e4822",
         "authors": [
           "Russell Impagliazzo",
           "Avi Wigderson"
