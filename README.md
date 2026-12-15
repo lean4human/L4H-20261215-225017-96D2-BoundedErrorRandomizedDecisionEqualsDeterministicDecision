@@ -6,7 +6,7 @@ Does every decision problem with a bounded-error randomized polynomial-time algo
 
 ## Source or original work
 
-Russell Impagliazzo and Avi Wigderson, authors’ version of their STOC 1997 paper on exponential circuit lower bounds and derandomizing the XOR lemma. Section 1, final paragraph of the Introduction on PDF page 2, beginning “We feel that from these results”.
+Russell Impagliazzo and Avi Wigderson, authors’ version of their STOC 1997 paper on exponential circuit lower bounds and derandomizing the XOR lemma. Section 1, left column on PDF page 2, the paragraph beginning “We feel that from these results”.
 
 ## Definitions and assumptions
 
@@ -29,11 +29,11 @@ Impagliazzo and Wigderson prove that $\mathsf{P}=\mathsf{BPP}$ follows if some B
 
 Authors: Russell Impagliazzo, Avi Wigderson
 
-Location: Section 1, final paragraph of the Introduction on PDF page 2, beginning “We feel that from these results”.
+Location: Section 1, left column on PDF page 2, the paragraph beginning “We feel that from these results”.
 
 Impagliazzo and Wigderson state the working hypothesis and prove the exponential Boolean circuit lower bound implication in Theorem 2. They also credit earlier class-collapse implications in Section 1. The Formal Conjectures authors supply the upstream equality statement. The deterministic machine and marked-pair encoding are adapted from Lean4Human’s frozen P versus NP target, which uses Stephen Cook’s machine model.
 
-Previous manuscript commit: `ee9fb174e09005be76a4359658bd96399dcf7e0e`
+Previous manuscript commit: `a9d2b09cf0e4e63e5c7fe758fcda5bb7bd9e99c8`
 
 ## 中文题名
 
@@ -62,7 +62,7 @@ Impagliazzo 与 Wigderson 证明，若 $\mathsf{E}=\mathrm{DTIME}(2^{O(n)})$ 中
 
 ## 中文来源说明
 
-Russell Impagliazzo 与 Avi Wigderson，STOC 1997 关于指数电路下界与异或引理去随机化的论文作者版。PDF 第 2 页第 1 节引言左栏的末段，以“We feel that from these results”开头。
+Russell Impagliazzo 与 Avi Wigderson，STOC 1997 关于指数电路下界与异或引理去随机化的论文作者版。PDF 第 2 页第 1 节左栏，以“We feel that from these results”开头的一段。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
