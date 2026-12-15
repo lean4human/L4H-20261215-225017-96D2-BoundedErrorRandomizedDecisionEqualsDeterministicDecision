@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "177df1def2224ea7ddc7c8d87ee846682ec82b83951593039db3c768529bb0d5",
       "source": {
-        "revision": "a9d2b09cf0e4e63e5c7fe758fcda5bb7bd9e99c8",
+        "revision": "65cf7d880093d008970aff0e9f33669652491a2b",
         "path": "README.md",
-        "sha256": "04091003ce4510d11859fe665ca8a92deaebf72936868001669ac122e47e4822",
+        "sha256": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f",
         "authors": [
           "Russell Impagliazzo",
           "Avi Wigderson"
         ],
-        "locator": "Section 1, final paragraph of the Introduction on PDF page 2, beginning “We feel that from these results”.",
+        "locator": "Section 1, left column on PDF page 2, the paragraph beginning “We feel that from these results”.",
         "prior_credit": "Impagliazzo and Wigderson state the working hypothesis and prove the exponential Boolean circuit lower bound implication in Theorem 2. They also credit earlier class-collapse implications in Section 1. The Formal Conjectures authors supply the upstream equality statement. The deterministic machine and marked-pair encoding are adapted from Lean4Human’s frozen P versus NP target, which uses Stephen Cook’s machine model."
       },
       "reading": {
