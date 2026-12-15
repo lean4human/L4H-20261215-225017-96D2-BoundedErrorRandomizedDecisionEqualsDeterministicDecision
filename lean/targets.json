@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-225017-96D2-BoundedErrorRandomizedDecisionEqualsDeterministicDecision",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "177df1def2224ea7ddc7c8d87ee846682ec82b83951593039db3c768529bb0d5",
+      "source": {
+        "revision": "ee9fb174e09005be76a4359658bd96399dcf7e0e",
+        "path": "README.md",
+        "sha256": "8a36fb70178b16aed486df0a5ce1fe31d98a70257c5ce1056cd9a186563c6f78",
+        "authors": [
+          "Russell Impagliazzo",
+          "Avi Wigderson"
+        ],
+        "locator": "Section 1, final paragraph of the Introduction on PDF page 2, beginning “We feel that from these results”.",
+        "prior_credit": "Impagliazzo and Wigderson state the working hypothesis and prove the exponential Boolean circuit lower bound implication in Theorem 2. They also credit earlier class-collapse implications in Section 1. The Formal Conjectures authors supply the upstream equality statement. The deterministic machine and marked-pair encoding are adapted from Lean4Human’s frozen P versus NP target, which uses Stephen Cook’s machine model."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every decision problem with a bounded-error randomized polynomial-time algorithm also have a deterministic polynomial-time algorithm? Equivalently, does $\\mathsf{P}=\\mathsf{BPP}$?",
+          "title": "The P versus BPP problem",
+          "value": "The equality asks whether fair random bits can be eliminated from every polynomial-time bounded-error decision procedure while retaining polynomial time."
+        },
+        "zh": {
+          "statement": "每个能用随机多项式时间算法以有界错误求解的判定问题，是否都有确定性多项式时间算法？等价地，是否有 $\\mathsf{P}=\\mathsf{BPP}$？",
+          "title": "P 与 BPP 问题",
+          "value": "该等式询问任意多项式时间有界错误判定过程能否去掉均匀随机比特，同时维持多项式运行时间。"
+        }
+      }
+    }
+  }
 }
