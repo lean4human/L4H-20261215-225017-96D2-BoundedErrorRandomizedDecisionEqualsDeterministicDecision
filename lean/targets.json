@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "177df1def2224ea7ddc7c8d87ee846682ec82b83951593039db3c768529bb0d5",
-      "source": {
-        "revision": "65cf7d880093d008970aff0e9f33669652491a2b",
-        "path": "README.md",
-        "sha256": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f",
-        "authors": [
-          "Russell Impagliazzo",
-          "Avi Wigderson"
-        ],
-        "locator": "Section 1, left column on PDF page 2, the paragraph beginning “We feel that from these results”.",
-        "prior_credit": "Impagliazzo and Wigderson state the working hypothesis and prove the exponential Boolean circuit lower bound implication in Theorem 2. They also credit earlier class-collapse implications in Section 1. The Formal Conjectures authors supply the upstream equality statement. The deterministic machine and marked-pair encoding are adapted from Lean4Human’s frozen P versus NP target, which uses Stephen Cook’s machine model."
-      },
       "reading": {
         "en": {
           "statement": "Does every decision problem with a bounded-error randomized polynomial-time algorithm also have a deterministic polynomial-time algorithm? Equivalently, does $\\mathsf{P}=\\mathsf{BPP}$?",
@@ -36,7 +23,44 @@
           "title": "P 与 BPP 问题",
           "value": "该等式询问任意多项式时间有界错误判定过程能否去掉均匀随机比特，同时维持多项式运行时间。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空输入和长度为一的输入都受量词覆盖。指数取零时 Lean 的零次幂约定使带长为一。任意有限输入与随机带可编码为恰有一个分隔符的字，缺失分隔符或含多个分隔符的字被拒绝。",
+        "correspondence": {
+          "conclusion": "类相等正好回答双语题面的真假。任一确定性判定器都能在验证模型中忽略随机带，因此问题归结为每个有界错误随机多项式时间语言能否确定性去随机化。",
+          "correspondence": "中英文题面各按类相等、确定性判定、分隔编码和逐输入概率抽取四个连续原稿片段。各片段配对到冻结 Lean 中直接承担相应语义的连续定义。",
+          "definitions": "二进制语言用布尔列表的集合表示。P 的判定器是有限状态的确定性双向单带机。BPP 由这样的判定器读取带分隔符的输入与随机带，并用等可能二进制随机带的有限计数表达正确概率。",
+          "hypotheses": "目标是无条件的类相等命题。正文末段的指数电路下界、P 与 NP 相等以及 E 与 EH 相等是论文给出的充分条件和研究背景。",
+          "reviewer": "site-review-TjT4Mnj81wR5y49eFZrhyDkGoWqKjf2WHS7w-YNAYLI",
+          "scope": "审查版本为 revision 6。英文与中文来源、管理原始猜想引文和目标登记均用页码、节号、栏位和段首定位同一原段。读回的 revision 3 与 revision 6 具有相同题号和逐字节一致的 Lean 目标。",
+          "source_statement": "Impagliazzo 与 Wigderson 的 STOC 1997 作者版第 2 页第 1 节左栏，以“We feel that from these results”开头的段落，其首句把 P 与 BPP 相等作为工作假设。后续左栏仍有以“The source of our improvement”开头的一段。"
+        },
+        "dependencies": "冻结目标使用 Mathlib 的 Turing.Tape、List.ofFn、集合和 Nat.card。PDF 的第 2 页和第 4 页分别支撑工作假设与条件性定理。双语同版 KaTeX 渲染覆盖每种语言 25 处公式，包括独立显示的两行概率不等式。",
+        "domains": "输入和随机带均为有限二进制字，语言遍历所有此类字的集合。每个验证器有固定的自然数带长指数，纸带分隔符使用独立的字母值。",
+        "evidence": {
+          "audit_sha256": "958fb53c33e4283280a2315d21c384f10fee6c408954f255579fabf320ea0d98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0a8b577b84ab64d8683553ff1520af8f0eeb5b36c576f264e54d1052a2b1954"
+        },
+        "nonvacuity": "对每个输入，接受与拒绝带是同一非空有限随机带全集的互补子集。每个输入恰进入成员或非成员的一条正确性要求，且确定性语言的判定器可以构造出忽略随机带的有效验证器。",
+        "preparer": "site-publication-65cf7d880093d008970aff0e9f33669652491a2b",
+        "reviewer": "site-review-TjT4Mnj81wR5y49eFZrhyDkGoWqKjf2WHS7w-YNAYLI",
+        "source_sha256": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f",
+        "target_digest": "177df1def2224ea7ddc7c8d87ee846682ec82b83951593039db3c768529bb0d5"
+      },
+      "source": {
+        "authors": [
+          "Russell Impagliazzo",
+          "Avi Wigderson"
+        ],
+        "locator": "Section 1, left column on PDF page 2, the paragraph beginning “We feel that from these results”.",
+        "path": "README.md",
+        "prior_credit": "Impagliazzo and Wigderson state the working hypothesis and prove the exponential Boolean circuit lower bound implication in Theorem 2. They also credit earlier class-collapse implications in Section 1. The Formal Conjectures authors supply the upstream equality statement. The deterministic machine and marked-pair encoding are adapted from Lean4Human’s frozen P versus NP target, which uses Stephen Cook’s machine model.",
+        "revision": "65cf7d880093d008970aff0e9f33669652491a2b",
+        "sha256": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f"
+      },
+      "state": "ready",
+      "target_digest": "177df1def2224ea7ddc7c8d87ee846682ec82b83951593039db3c768529bb0d5"
     }
   }
 }
