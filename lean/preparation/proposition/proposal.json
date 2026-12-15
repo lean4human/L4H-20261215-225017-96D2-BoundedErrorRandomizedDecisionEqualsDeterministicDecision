@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every decision problem with a bounded-error randomized polynomial-time algorithm also have a deterministic polynomial-time algorithm? Equivalently, does $\\mathsf{P}=\\mathsf{BPP}$?",
+      "id": "en-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  cookP = iwBPP",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A language $L$ is a set of finite binary words. It belongs to $\\mathsf{P}$ if a deterministic Turing machine halts and decides membership on every input in polynomial time.",
+      "id": "en-deterministic",
+      "lean_fragment": "def cookHasPolynomialTimeDecider {α : Type} (L : Set (List α)) : Prop :=\n  ∃ (symbolCount stateCount : ℕ) (encode : α → Fin symbolCount)\n    (start accept reject : Fin stateCount),\n    Function.Injective encode ∧ start ≠ accept ∧ start ≠ reject ∧ accept ≠ reject ∧\n      ∃ (transition : Fin stateCount → Option (Fin symbolCount) →\n          Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n        (k : ℕ),\n        ∀ input : List α,\n          let initial : Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n            (start, Turing.Tape.mk₁ (input.map fun symbol => some (encode symbol)))\n          let final :=\n            Nat.rec\n              (motive := fun _ => Fin stateCount × Turing.Tape (Option (Fin symbolCount)))\n              initial (fun _ config => cookStep accept reject transition config)\n              (input.length ^ k + k)\n          (final.1 = accept ∨ final.1 = reject) ∧ (final.1 = accept ↔ input ∈ L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\mathsf{BPP}$, a single deterministic verifier reads a word $x\\#r$, where $x$ is the input, $r$ is a binary random tape, and $\\#$ is a separate delimiter. The verifier halts in polynomial time in the length of its full input word. It accepts or rejects each pair encoding, and rejects malformed encodings.",
+      "id": "en-verifier",
+      "lean_fragment": "def cookCheckingLanguage (R : Set (List Bool × List Bool)) :\n    Set (List (Option Bool)) :=\n  {s | ∃ input randomTape : List Bool,\n    s = input.map some ++ [none] ++ randomTape.map some ∧ (input, randomTape) ∈ R}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a natural number $d$ for the verifier. On inputs of length $n=|x|$, draw $m=n^d+d$ independent fair bits to form $r$. Every one of the $2^m$ tapes is equally likely. Let $A(x)$ and $D(x)$ count the tapes on which the verifier accepts and rejects, respectively. The same verifier and tape-length rule must satisfy the following for every $x$.\n$$\n\\begin{aligned}\nx\\in L &\\implies 3A(x)\\ge 2\\cdot 2^m,\\\\\nx\\notin L &\\implies 3D(x)\\ge 2\\cdot 2^m.\n\\end{aligned}\n$$\nThe probability of a correct decision is therefore at least $\\frac{2}{3}$ on each input.",
+      "id": "en-probability",
+      "lean_fragment": "def iwBPP : Set (Set (List Bool)) :=\n  {L | ∃ (R : Set (List Bool × List Bool)) (d : ℕ),\n    cookHasPolynomialTimeDecider (cookCheckingLanguage R) ∧\n      ∀ input : List Bool,\n        let m := input.length ^ d + d\n        let accepting := Nat.card {tape : Fin m → Bool // (input, List.ofFn tape) ∈ R}\n        let rejecting := Nat.card {tape : Fin m → Bool // (input, List.ofFn tape) ∉ R}\n        (input ∈ L → 2 * 2 ^ m ≤ 3 * accepting) ∧\n          (input ∉ L → 2 * 2 ^ m ≤ 3 * rejecting)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个能用随机多项式时间算法以有界错误求解的判定问题，是否都有确定性多项式时间算法？等价地，是否有 $\\mathsf{P}=\\mathsf{BPP}$？",
+      "id": "zh-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  cookP = iwBPP",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "语言 $L$ 是有限二进制字的集合。若存在确定性图灵机，对每个输入都在多项式时间内停机并判定成员关系，则该语言属于 $\\mathsf{P}$。",
+      "id": "zh-deterministic",
+      "lean_fragment": "def cookHasPolynomialTimeDecider {α : Type} (L : Set (List α)) : Prop :=\n  ∃ (symbolCount stateCount : ℕ) (encode : α → Fin symbolCount)\n    (start accept reject : Fin stateCount),\n    Function.Injective encode ∧ start ≠ accept ∧ start ≠ reject ∧ accept ≠ reject ∧\n      ∃ (transition : Fin stateCount → Option (Fin symbolCount) →\n          Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n        (k : ℕ),\n        ∀ input : List α,\n          let initial : Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n            (start, Turing.Tape.mk₁ (input.map fun symbol => some (encode symbol)))\n          let final :=\n            Nat.rec\n              (motive := fun _ => Fin stateCount × Turing.Tape (Option (Fin symbolCount)))\n              initial (fun _ config => cookStep accept reject transition config)\n              (input.length ^ k + k)\n          (final.1 = accept ∨ final.1 = reject) ∧ (final.1 = accept ↔ input ∈ L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对 $\\mathsf{BPP}$，用同一台确定性验证机读取字 $x\\#r$，其中 $x$ 是输入，$r$ 是二进制随机带，$\\#$ 是独立的分隔符。验证机在关于完整输入字长度的多项式时间内停机，对每个配对编码作出接受或拒绝的判定，并拒绝格式错误的编码。",
+      "id": "zh-verifier",
+      "lean_fragment": "def cookCheckingLanguage (R : Set (List Bool × List Bool)) :\n    Set (List (Option Bool)) :=\n  {s | ∃ input randomTape : List Bool,\n    s = input.map some ++ [none] ++ randomTape.map some ∧ (input, randomTape) ∈ R}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "为验证机固定自然数 $d$。当输入长度为 $n=|x|$ 时，选取 $m=n^d+d$ 个独立均匀的比特组成 $r$。全部 $2^m$ 条随机带等可能。记 $A(x)$ 和 $D(x)$ 分别为使验证机接受和拒绝的随机带数。对每个 $x$，同一台验证机和同一带长规则须满足下式。\n$$\n\\begin{aligned}\nx\\in L &\\implies 3A(x)\\ge 2\\cdot 2^m,\\\\\nx\\notin L &\\implies 3D(x)\\ge 2\\cdot 2^m.\n\\end{aligned}\n$$\n因此，每个输入上的正确判定概率至少为 $\\frac{2}{3}$。",
+      "id": "zh-probability",
+      "lean_fragment": "def iwBPP : Set (Set (List Bool)) :=\n  {L | ∃ (R : Set (List Bool × List Bool)) (d : ℕ),\n    cookHasPolynomialTimeDecider (cookCheckingLanguage R) ∧\n      ∀ input : List Bool,\n        let m := input.length ^ d + d\n        let accepting := Nat.card {tape : Fin m → Bool // (input, List.ofFn tape) ∈ R}\n        let rejecting := Nat.card {tape : Fin m → Bool // (input, List.ofFn tape) ∉ R}\n        (input ∈ L → 2 * 2 ^ m ≤ 3 * accepting) ∧\n          (input ∉ L → 2 * 2 ^ m ≤ 3 * rejecting)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65cf7d880093d008970aff0e9f33669652491a2b",
+  "reading": {
+    "en": {
+      "contribution": "The manuscript states the same open question in English and Chinese. The Lean target expresses it as equality between the class of deterministic polynomial-time languages and the class of languages with bounded-error polynomial-time randomized decision procedures.",
+      "credit": "Russell Impagliazzo and Avi Wigderson state the working hypothesis in their 1997 author manuscript. Their theorem shows that an exponential circuit lower bound would imply the equality. The Formal Conjectures authors supply the upstream equality statement. The machine and pair encoding build on Lean4Human’s frozen treatment of Stephen Cook’s machine model.",
+      "motivation": "Randomized algorithms use fair coin flips to make decisions efficiently, with a bounded chance of error on each input. The question asks whether deterministic algorithms can achieve polynomial running time for all of the same decision problems.",
+      "statement": "Does every decision problem with a bounded-error randomized polynomial-time algorithm also have a deterministic polynomial-time algorithm? Equivalently, does $\\mathsf{P}=\\mathsf{BPP}$?",
+      "title": "The P versus BPP problem"
+    },
+    "zh": {
+      "contribution": "冻结稿用中英文表述同一个开放问题。Lean 目标把问题写成两个语言类的相等，一个由确定性多项式时间算法判定，另一个由有界错误随机多项式时间算法判定。",
+      "credit": "Russell Impagliazzo 与 Avi Wigderson 在 1997 年作者版中提出工作假设，并证明指数电路下界一旦成立即可推出类相等。Formal Conjectures 作者组提供上游等式声明。图灵机和配对编码沿用 Lean4Human 冻结题中的 Stephen Cook 模型。",
+      "motivation": "随机算法可用均匀随机比特在多项式时间内作出判定，并在每个输入上把错误概率控制在固定范围内。这个问题询问同一批判定问题能否都由确定性算法在多项式时间内解决。",
+      "statement": "每个能用随机多项式时间算法以有界错误求解的判定问题，是否都有确定性多项式时间算法？等价地，是否有 $\\mathsf{P}=\\mathsf{BPP}$？",
+      "title": "P 与 BPP 问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-225017-96D2-BoundedErrorRandomizedDecisionEqualsDeterministicDecision",
+  "review_scope": {
+    "boundary_cases": "空输入和长度为一的输入都受量词覆盖。指数取零时 Lean 的零次幂约定使带长为一。任意有限输入与随机带可编码为恰有一个分隔符的字，缺失分隔符或含多个分隔符的字被拒绝。",
+    "correspondence": {
+      "conclusion": "类相等正好回答双语题面的真假。任一确定性判定器都能在验证模型中忽略随机带，因此问题归结为每个有界错误随机多项式时间语言能否确定性去随机化。",
+      "correspondence": "中英文题面各按类相等、确定性判定、分隔编码和逐输入概率抽取四个连续原稿片段。各片段配对到冻结 Lean 中直接承担相应语义的连续定义。",
+      "definitions": "二进制语言用布尔列表的集合表示。P 的判定器是有限状态的确定性双向单带机。BPP 由这样的判定器读取带分隔符的输入与随机带，并用等可能二进制随机带的有限计数表达正确概率。",
+      "hypotheses": "目标是无条件的类相等命题。正文末段的指数电路下界、P 与 NP 相等以及 E 与 EH 相等是论文给出的充分条件和研究背景。",
+      "reviewer": "site-review-TjT4Mnj81wR5y49eFZrhyDkGoWqKjf2WHS7w-YNAYLI",
+      "scope": "审查版本为 revision 6。英文与中文来源、管理原始猜想引文和目标登记均用页码、节号、栏位和段首定位同一原段。读回的 revision 3 与 revision 6 具有相同题号和逐字节一致的 Lean 目标。",
+      "source_statement": "Impagliazzo 与 Wigderson 的 STOC 1997 作者版第 2 页第 1 节左栏，以“We feel that from these results”开头的段落，其首句把 P 与 BPP 相等作为工作假设。后续左栏仍有以“The source of our improvement”开头的一段。"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的 Turing.Tape、List.ofFn、集合和 Nat.card。PDF 的第 2 页和第 4 页分别支撑工作假设与条件性定理。双语同版 KaTeX 渲染覆盖每种语言 25 处公式，包括独立显示的两行概率不等式。",
+    "domains": "输入和随机带均为有限二进制字，语言遍历所有此类字的集合。每个验证器有固定的自然数带长指数，纸带分隔符使用独立的字母值。",
+    "nonvacuity": "对每个输入，接受与拒绝带是同一非空有限随机带全集的互补子集。每个输入恰进入成员或非成员的一条正确性要求，且确定性语言的判定器可以构造出忽略随机带的有效验证器。",
+    "preparer": "site-publication-65cf7d880093d008970aff0e9f33669652491a2b",
+    "reviewer": "site-review-TjT4Mnj81wR5y49eFZrhyDkGoWqKjf2WHS7w-YNAYLI",
+    "source_sha256": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f",
+    "target_digest": "177df1def2224ea7ddc7c8d87ee846682ec82b83951593039db3c768529bb0d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Russell Impagliazzo",
+      "Avi Wigderson"
+    ],
+    "locator": "Section 1, left column on PDF page 2, the paragraph beginning “We feel that from these results”.",
+    "path": "README.md",
+    "prior_credit": "Impagliazzo and Wigderson state the working hypothesis and prove the exponential Boolean circuit lower bound implication in Theorem 2. They also credit earlier class-collapse implications in Section 1. The Formal Conjectures authors supply the upstream equality statement. The deterministic machine and marked-pair encoding are adapted from Lean4Human’s frozen P versus NP target, which uses Stephen Cook’s machine model.",
+    "revision": "65cf7d880093d008970aff0e9f33669652491a2b",
+    "sha256": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f"
+  },
+  "source_digest": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f",
+  "sources": {
+    "README.md": {
+      "sha256": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.TuringMachine.Tape\nimport Mathlib.Data.List.OfFn\nimport Mathlib.Data.Set.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-\nThe deterministic machine and marked-pair encoding are adapted from the\nLean4Human frozen P versus NP target (DACD), whose machine follows Stephen\nCook's Clay problem description.\nhttps://github.com/lean4human/L4H-20261212-163838-DACD-PolynomialTimeDecisionEqualsVerification/blob/8f3302f093ea876f4b70b9218a816e3d0231733b/lean/targets/proposition/Target.lean\n\nThe class equality follows the working hypothesis in Impagliazzo and\nWigderson (STOC 1997 author version, Section 1, PDF p. 2).\nhttps://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/IW97/proc.pdf\nThe Formal Conjectures authors' declaration is the upstream statement reference.\nhttps://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/ComplexityClasses.lean\n-/\n\n/-- One deterministic tape step. Accepting and rejecting configurations stay fixed. -/\ndef cookStep {symbolCount stateCount : ℕ} (accept reject : Fin stateCount)\n    (transition : Fin stateCount → Option (Fin symbolCount) →\n      Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n    (config : Fin stateCount × Turing.Tape (Option (Fin symbolCount))) :\n    Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n  if config.1 = accept ∨ config.1 = reject then\n    config\n  else\n    let (nextState, symbol, direction) := transition config.1 config.2.head\n    (nextState, Turing.Tape.move direction (Turing.Tape.write symbol config.2))\n\n/-- Cook's deterministic polynomial-time deciders with a single two-way tape. -/\ndef cookHasPolynomialTimeDecider {α : Type} (L : Set (List α)) : Prop :=\n  ∃ (symbolCount stateCount : ℕ) (encode : α → Fin symbolCount)\n    (start accept reject : Fin stateCount),\n    Function.Injective encode ∧ start ≠ accept ∧ start ≠ reject ∧ accept ≠ reject ∧\n      ∃ (transition : Fin stateCount → Option (Fin symbolCount) →\n          Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n        (k : ℕ),\n        ∀ input : List α,\n          let initial : Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n            (start, Turing.Tape.mk₁ (input.map fun symbol => some (encode symbol)))\n          let final :=\n            Nat.rec\n              (motive := fun _ => Fin stateCount × Turing.Tape (Option (Fin symbolCount)))\n              initial (fun _ config => cookStep accept reject transition config)\n              (input.length ^ k + k)\n          (final.1 = accept ∨ final.1 = reject) ∧ (final.1 = accept ↔ input ∈ L)\n\n/-- Encode binary input and random-tape pairs, separated by a distinct symbol. -/\ndef cookCheckingLanguage (R : Set (List Bool × List Bool)) :\n    Set (List (Option Bool)) :=\n  {s | ∃ input randomTape : List Bool,\n    s = input.map some ++ [none] ++ randomTape.map some ∧ (input, randomTape) ∈ R}\n\n/-- Deterministic polynomial-time languages over a binary input alphabet. -/\ndef cookP : Set (Set (List Bool)) :=\n  {L | cookHasPolynomialTimeDecider L}\n\n/-- Binary languages decided with at most one-third error on each input.\nFor a tape of length m, its 2^m possible words are equally likely. -/\ndef iwBPP : Set (Set (List Bool)) :=\n  {L | ∃ (R : Set (List Bool × List Bool)) (d : ℕ),\n    cookHasPolynomialTimeDecider (cookCheckingLanguage R) ∧\n      ∀ input : List Bool,\n        let m := input.length ^ d + d\n        let accepting := Nat.card {tape : Fin m → Bool // (input, List.ofFn tape) ∈ R}\n        let rejecting := Nat.card {tape : Fin m → Bool // (input, List.ofFn tape) ∉ R}\n        (input ∈ L → 2 * 2 ^ m ≤ 3 * accepting) ∧\n          (input ∉ L → 2 * 2 ^ m ≤ 3 * rejecting)}\n\n/-- The unconditional equality of deterministic and bounded-error polynomial time. -/\ndef wishpool_target_prop : Prop :=\n  cookP = iwBPP\n",
+    "state": "preparing",
+    "target_digest": "177df1def2224ea7ddc7c8d87ee846682ec82b83951593039db3c768529bb0d5"
+  },
+  "target_id": "proposition"
+}

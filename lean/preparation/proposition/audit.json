@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空语言、全体二进制字组成的语言以及只含空字的语言都在等式的论域内，判定模型也覆盖这些输入。",
+      "clause": "en-equality",
+      "conclusion": "证明类相等即肯定英文提问，否证类相等即给出否定答案。确定性验证器忽略随机带时，确定性一侧自然包含于随机一侧。",
+      "definitions": "英文题面的确定性与随机两类能力分别由 cookP 和 iwBPP 表示，其元素都是有限二进制字的语言。",
+      "dependencies": "目标定义直接比较 cookP 和 iwBPP。这两个本地定义分别引向确定性判定器和随机带计数。",
+      "hypotheses": "wishpool_target_prop 是一个闭合的类相等命题。电路下界和复杂度类坍缩在原稿中作为蕴含这项等式的文献背景。",
+      "nonvacuity": "既有的确定性判定机可识别配对中的第一个字并忽略随机带，对正确类别的随机带比例达到一。",
+      "quantifiers": "英文题面说的是每个有界错误随机多项式时间的判定问题。Lean 的集合相等比较所有有限二进制字上的语言成员资格，量词覆盖了题面的每个问题。",
+      "scope_and_credit": "英文题面是 Impagliazzo 与 Wigderson 工作假设的等价问句，出处锁定在作者版第 2 页第 1 节左栏。上游等式声明归功于 Formal Conjectures 作者组。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空字和单字符输入也受时间上界约束。对任一已有的多项式上界可取足够大的指数，同时覆盖这两种长度的固定上界。",
+      "clause": "en-deterministic",
+      "conclusion": "限定步数后的状态必须是接受或拒绝，且接受当且仅当原始输入属于指定语言，落实英文的停机与成员关系要求。",
+      "definitions": "cookHasPolynomialTimeDecider 使用可注入编码和一条双向纸带，并将接受和拒绝配置设为吸收状态。",
+      "dependencies": "定义调用 cookStep 和 Mathlib 的 Turing.Tape，用 Nat.rec 在输入初始化后的配置上逐步运行。",
+      "hypotheses": "起始、接受和拒绝状态两两不同，转移函数是确定的。运行步数按输入长度的固定自然数指数给出多项式上界。",
+      "nonvacuity": "独立要求到达接受或拒绝状态，使未停机的运行无法仅凭接受条件来充当一个判定器。",
+      "quantifiers": "一个语言先选择固定的有限字母表、状态集、转移和时间指数，随后同一台机器须判定每个输入。",
+      "scope_and_credit": "英文定义所需的是标准确定性多项式时间。冻结形式化沿用 Lean4Human 的 P 与 NP 目标所用 Stephen Cook 单带机模型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两侧任一列表都可为空，单独的分隔符编码两个空字。无分隔符和多分隔符的字均不满足配对定义。",
+      "clause": "en-verifier",
+      "conclusion": "单个分隔符让输入与随机带的拆分唯一。格式合法的字按关系 R 判定，格式错误的字落在编码语言之外并被拒绝。",
+      "definitions": "cookCheckingLanguage 以带 some 的布尔列表表示两侧字，中间插入唯一的 none 对应英文分隔符，再按关系 R 确定是否接受。",
+      "dependencies": "Option Bool 提供独立于比特的分隔符。cookCheckingLanguage 作为输入交给 iwBPP 中要求的 cookHasPolynomialTimeDecider。",
+      "hypotheses": "iwBPP 要求 cookHasPolynomialTimeDecider 判定整个编码语言，故多项式时间的长度参数包含输入字、分隔符和随机带。",
+      "nonvacuity": "任意输入和随机带都产生一个合法编码，关系的取值由同一台总判定机计算，所以每一对都有可用的判定结果。",
+      "quantifiers": "对给定语言选择一个固定接受关系和一个判定机，这台机器对任意完整编码字都作出决定。",
+      "scope_and_credit": "英文中的 verifier 随一个输入和一条随机带确定地运行。带标记的配对编码来自 Lean4Human 冻结的 P 与 NP 目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空输入时仍有规定长度。由于总带数是二的幂，最少合格的正确带数是总数乘三分之二后向上取整，准确实现题面的下界。",
+      "clause": "en-probability",
+      "conclusion": "成员输入的接受带数与非成员输入的拒绝带数均须满足三倍计数至少为两倍总数，对应逐输入正确率至少三分之二。",
+      "definitions": "Fin m 到 Bool 的函数给出全部长度为 m 的带。List.ofFn 将其转成字，Nat.card 分别统计关系 R 成立与不成立的带。",
+      "dependencies": "计数依赖 Nat.card 和 List.ofFn，接受关系的可计算性来自配对语言的确定性多项式时间判定器。",
+      "hypotheses": "每个随机带由独立公平的比特构成，因而每条带同概率。带长由输入字长度与一个固定指数决定。",
+      "nonvacuity": "接受与拒绝谓词互补，合起来覆盖全部带。两个蕴含根据输入的真实成员状态强制检查相应一侧的正确率。",
+      "quantifiers": "对同一语言固定关系 R 和带长指数 d，再对每个输入检查正确概率。每次计数遍历该输入规定长度的所有随机带。",
+      "scope_and_credit": "固定多项式带长体现通常的 BPP 定义。可把会用到的公平随机比特预先铺满，并让算法忽略多余的比特。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两侧都涵盖空字所属的输入域以及空语言和全语言，题面表示的范围覆盖这些特殊对象。",
+      "clause": "zh-equality",
+      "conclusion": "真值为真即每个随机有界错误判定问题都可确定性多项式时间求解。否定该等式即否定中文题面的等价问法。",
+      "definitions": "cookP 对应中文所说的确定性多项式时间算法，iwBPP 对应随机多项式时间内以有界错误完成判定。",
+      "dependencies": "wishpool_target_prop 只依赖本地 cookP 与 iwBPP 的定义。二者共享同一套确定性机器定义。",
+      "hypotheses": "冻结命题直接声明等式。工作假设所受论文结果的启发和论文列举的充分条件在正文中保留为来源背景。",
+      "nonvacuity": "把确定性判定机用于配对首项，并让它忽略随机带，即得到无错误的随机侧见证，所以核心方向仍是去随机化。",
+      "quantifiers": "中文的“每个”与 Lean 中两集合的外延相等相符，覆盖所有二进制语言以及每个语言的两侧类成员关系。",
+      "scope_and_credit": "中文题面保留作者版工作假设的完整等式。中文来源把作者、版本、PDF 页码、节号、左栏和段首对回原文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空字也会形成初始配置并接受同样的全称要求。停机配置保持不变，所以提前作出的决定在最后一步仍可读取。",
+      "clause": "zh-deterministic",
+      "conclusion": "限定运行结束时须已停在接受或拒绝状态，且接受与输入属于语言等价，准确实现中文对停机和判定的联合要求。",
+      "definitions": "状态与字母表有限，输入先注入编码后置于纸带上。cookStep 依据当前状态与读到的符号作一次确定性转移。",
+      "dependencies": "定步运行以 cookStep 与 Nat.rec 实现，初始化和单步读写来自 Mathlib 的 Turing.Tape。",
+      "hypotheses": "机器共用一个时间指数，并满足可区分的起始、接受与拒绝状态。步数是输入长度的多项式。",
+      "nonvacuity": "最后状态须在两个停机状态之一，判定器必须输出明确结果。成员关系的双向条件同时约束接受和拒绝。",
+      "quantifiers": "中文的存在一台确定性图灵机对应外层存在量词。紧随其后的“对每个输入”对应固定参数之后的全称量词。",
+      "scope_and_credit": "中文采用确定性图灵机的一般描述。单条双向纸带的模型能以多项式开销模拟标准多带判定机，足以表达同一个复杂度类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "输入或随机带为空仍可通过唯一分隔符恢复边界。缺少分隔符或多出分隔符的字属于格式错误。",
+      "clause": "zh-verifier",
+      "conclusion": "恰有一个分隔符时取两侧的唯一拆分，并按 R 判定。其他字无法取得合格拆分，因此由该语言的判定机拒绝。",
+      "definitions": "原稿中的井号是独立分隔符，Lean 中以 none 拼接两段 some 比特，保留左边输入和右边随机带的次序。",
+      "dependencies": "标记配对定义用 Option Bool 和 List 拼接。总判定性由 iwBPP 里的 cookHasPolynomialTimeDecider 要求提供。",
+      "hypotheses": "验证器对整个编码语言执行确定性多项式时间判定。运行时间随完整字长度增长，与中文明确写出的长度一致。",
+      "nonvacuity": "对于任意二进制输入与随机带均可形成一个实际配对字。整字上的停机要求保证有效和无效编码均可判定。",
+      "quantifiers": "中文“同一台”切合存在一组固定的关系和判定器。该判定器随后接收任意配对编码以及格式错误的字。",
+      "scope_and_credit": "固定配对编码和确定性单带模型源自 Lean4Human 冻结的 P 与 NP 目标准备。中文译文保留分隔和拒绝条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空字仍按自然数幂和加法计算带长。总带数始终是一项二的幂，实际最低合格正确率是至少三分之二的最小可取比例。",
+      "clause": "zh-probability",
+      "conclusion": "两行显示公式分别处理成员与非成员，恰与 Lean 的两个蕴含和同一整数阈值配对。分数显示保留三分之二。",
+      "definitions": "数学展示的 A 与 D 对应 Lean 的 accepting 和 rejecting，分别表示关系 R 成立与不成立的固定长度随机带计数。",
+      "dependencies": "有限枚举关系以 Fin m 到 Bool 的函数、List.ofFn 以及 Nat.card 表达。KaTeX 0.19.1 的显示结果保留两行条件、方向和指数。",
+      "hypotheses": "由独立均匀比特产生的同长字等可能。带长式只使用一个固定自然数指数和当前输入长度。",
+      "nonvacuity": "关系 R 与其补集覆盖全部随机带。两类输入各自面对正的计数下界，因而没有把正确率条件化为空的要求。",
+      "quantifiers": "中文“固定自然数”与外层的带长指数见证相合。“对每个”对应 Lean 对输入字的逐输入概率约束。",
+      "scope_and_credit": "中文概率段是对标准逐输入有界错误的计数表述。带长可通过补入不用的公平随机比特配合原有多项式上界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0a8b577b84ab64d8683553ff1520af8f0eeb5b36c576f264e54d1052a2b1954",
+  "repository": "lean4human/L4H-20261215-225017-96D2-BoundedErrorRandomizedDecisionEqualsDeterministicDecision",
+  "reviewer_operation": "site-review-TjT4Mnj81wR5y49eFZrhyDkGoWqKjf2WHS7w-YNAYLI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Impagliazzo 与 Wigderson 的作者版 PDF 第 2 页第 1 节左栏可读到“We feel that from these results, the evidence favors using as a working hypothesis that P = BPP.” 同栏随后转入以“The source of our improvement”开头的段落。冻结稿两种语言的出处、管理详情的原始猜想引文和目标登记均用工作假设的段首定位。前两段陈述既有的条件性推论，PDF 第 4 页定理 2 给出指数电路下界的充分条件。冻结 Lean 的类相等命题完整承载无条件问题的真假。独立渲染两种语言合计 50 处公式，确认分隔符、幂、分数和两行概率关系均符合题面与定义。",
+  "source_digest": "348d184e62703b4837ad9b1ef29115136284cdb46dce3d467d0ef08d6120720f",
+  "target_id": "proposition"
+}
